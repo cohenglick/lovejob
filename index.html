@@ -311,6 +311,10 @@
               <label for="jobLocation">אזור עבודה / עיר *</label>
               <input id="jobLocation" required placeholder="לדוגמה: תל אביב, פתח תקווה, מרכז, צפון...">
             </div>
+            <div class="field full">
+              <label for="jobField">תחום עיסוק *</label>
+              <select id="jobField" required></select>
+            </div>
           </div>
           <button type="submit" class="btn btn-bloom">פרסום משרה ❤️</button>
         </form>
@@ -328,6 +332,10 @@
       <div class="field" style="max-width:320px;">
         <label for="candidateFilterInput">סינון לפי סוג משרה מבוקש</label>
         <input id="candidateFilterInput" placeholder="לדוגמה: הנהלת חשבונות">
+      </div>
+      <div class="field" style="max-width:320px;">
+        <label for="candidateFieldFilter">סינון לפי תחום עיסוק</label>
+        <select id="candidateFieldFilter"></select>
       </div>
       <div id="employerCandidatesList"></div>
     </div>
@@ -399,6 +407,14 @@
               </select>
             </div>
             <div class="field">
+              <label for="candField1">תחום עיסוק ראשי *</label>
+              <select id="candField1" required></select>
+            </div>
+            <div class="field">
+              <label for="candField2">תחום עיסוק נוסף <span class="hint">(לא חובה)</span></label>
+              <select id="candField2"></select>
+            </div>
+            <div class="field">
               <label for="candPhone">טלפון *</label>
               <input id="candPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000">
             </div>
@@ -468,6 +484,10 @@
           <div class="field" style="margin-bottom:0;">
             <label for="filterJobLocation">אזור עבודה / עיר</label>
             <input id="filterJobLocation" placeholder="לדוגמה: מרכז, פתח תקווה, תל אביב, צפון...">
+          </div>
+          <div class="field" style="margin-bottom:0; grid-column:1 / -1;">
+            <label for="filterJobField">תחום עיסוק</label>
+            <select id="filterJobField"></select>
           </div>
         </div>
       </div>
@@ -638,6 +658,19 @@
   let currentEmployer = null;
   let contactsMap = {};
 
+  const FIELDS = [
+    'הנהלת חשבונות וכספים','שירות לקוחות ומוקד','מכירות ושיווק','מנהלה ומזכירות',
+    'משאבי אנוש וגיוס','הייטק ופיתוח תוכנה','תמיכה טכנית ו-IT','לוגיסטיקה ומחסנים',
+    'נהיגה והובלות','ייצור ותעשייה','בניין ותשתיות','חשמל ואלקטרוניקה',
+    'מכונאות וטכנאות','הוראה וחינוך','בריאות ורפואה','סיעוד וטיפול',
+    'מסעדנות ואירוח','קמעונאות וחנויות','משפט ועריכת דין','אבטחה ובטחון',
+    'ניקיון ותחזוקה','עיצוב ויצירה','אחר'
+  ];
+  function fieldOptionsHtml(placeholder){
+    return '<option value="">' + placeholder + '</option>' +
+      FIELDS.map(function(f){ return '<option value="' + escapeHtml(f) + '">' + escapeHtml(f) + '</option>'; }).join('');
+  }
+
   function uid(){
     return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
       'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){
@@ -807,7 +840,8 @@
       description: document.getElementById('jobDesc').value.trim(),
       requirements: document.getElementById('jobReq').value.trim(),
       scope: document.getElementById('jobScope').value,
-      location: document.getElementById('jobLocation').value.trim()
+      location: document.getElementById('jobLocation').value.trim(),
+      field: document.getElementById('jobField').value
     };
     const ok = await insertJob(job);
     submitBtn.disabled = false;
@@ -854,6 +888,7 @@
         (job.requirements ? '<p class="desc"><strong>דרישות:</strong> ' + escapeHtml(job.requirements) + '</p>' : '') +
         '<div class="meta-row">' +
           (job.location ? '<span class="meta-chip">📍 ' + escapeHtml(job.location) + '</span>' : '') +
+          (job.field ? '<span class="meta-chip">🏷️ ' + escapeHtml(job.field) + '</span>' : '') +
           (job.contact_email ? '<span class="meta-chip">✉️ ' + escapeHtml(job.contact_email) + '</span>' : '') +
         '</div>' +
         '<div class="card-actions">' +
@@ -948,13 +983,17 @@
     const el = document.getElementById('employerCandidatesList');
     const filterInput = document.getElementById('candidateFilterInput');
     const filterText = (filterInput && filterInput.value ? filterInput.value.trim().toLowerCase() : '');
-    const filtered = filterText
-      ? candidates.filter(function(c){ return (c.job_type || '').toLowerCase().indexOf(filterText) !== -1; })
-      : candidates;
+    const fieldFilterEl = document.getElementById('candidateFieldFilter');
+    const fieldFilter = fieldFilterEl ? fieldFilterEl.value : '';
+    const filtered = candidates.filter(function(c){
+      const okText = !filterText || (c.job_type || '').toLowerCase().indexOf(filterText) !== -1;
+      const okField = !fieldFilter || (Array.isArray(c.fields) && c.fields.indexOf(fieldFilter) !== -1);
+      return okText && okField;
+    });
 
     if(filtered.length === 0){
       el.innerHTML = '<div class="empty-state"><span class="emoji">🙋</span>' +
-        (filterText ? 'לא נמצאו מועמדים בסוג משרה זה.' : 'עדיין אין מועמדים רשומים במערכת.') + '</div>';
+        ((filterText || fieldFilter) ? 'לא נמצאו מועמדים התואמים לסינון.' : 'עדיין אין מועמדים רשומים במערכת.') + '</div>';
       return;
     }
     el.innerHTML = '<div class="cards-grid">' + filtered.map(function(c){
@@ -971,6 +1010,7 @@
           '<span class="meta-chip">' + escapeHtml(c.scope) + '</span>' +
           '<span class="meta-chip">💰 ₪' + escapeHtml(String(c.salary)) + '</span>' +
           '<span class="meta-chip">⏱ ' + escapeHtml(c.availability) + '</span>' +
+          (Array.isArray(c.fields) ? c.fields.map(function(f){ return '<span class="meta-chip">🏷️ ' + escapeHtml(f) + '</span>'; }).join('') : '') +
         '</div>' +
         '<div class="card-actions">' +
           '<button class="btn btn-outline btn-sm" data-view-candidate="' + c.id + '">צפייה בפרופיל</button>' +
@@ -990,6 +1030,10 @@
   const candidateFilterInputEl = document.getElementById('candidateFilterInput');
   if(candidateFilterInputEl){
     candidateFilterInputEl.addEventListener('input', function(){ renderEmployerCandidates(); });
+  }
+  const candidateFieldFilterEl = document.getElementById('candidateFieldFilter');
+  if(candidateFieldFilterEl){
+    candidateFieldFilterEl.addEventListener('change', function(){ renderEmployerCandidates(); });
   }
 
   function deleteCandidate(candidateId){
@@ -1024,6 +1068,7 @@
       '<div class="detail-row"><span>היקף משרה</span><span>' + escapeHtml(c.scope) + '</span></div>' +
       '<div class="detail-row"><span>ציפיות שכר</span><span>₪' + escapeHtml(String(c.salary)) + '</span></div>' +
       '<div class="detail-row"><span>זמינות</span><span>' + escapeHtml(c.availability) + '</span></div>' +
+      '<div class="detail-row"><span>תחומי עיסוק</span><span>' + escapeHtml((Array.isArray(c.fields) ? c.fields : []).join(', ') || '—') + '</span></div>' +
       (contactsMap[c.id]
         ? '<div class="detail-row"><span>טלפון</span><span><a href="tel:' + escapeHtml(contactsMap[c.id].phone || '') + '">' + escapeHtml(contactsMap[c.id].phone || '—') + '</a></span></div>' +
           '<div class="detail-row"><span>אימייל</span><span><a href="mailto:' + escapeHtml(contactsMap[c.id].email || '') + '">' + escapeHtml(contactsMap[c.id].email || '—') + '</a></span></div>'
@@ -1151,6 +1196,10 @@
   document.getElementById('candidateForm').addEventListener('submit', async function(e){
     e.preventDefault();
 
+    const field1Val = document.getElementById('candField1').value;
+    const field2Val = document.getElementById('candField2').value;
+    if(!field1Val){ showToast('יש לבחור תחום עיסוק ראשי'); return; }
+    if(field2Val && field2Val === field1Val){ showToast('בחרו שני תחומים שונים'); return; }
     const phoneVal = document.getElementById('candPhone').value.trim();
     const emailVal = document.getElementById('candEmail').value.trim();
     if(!currentCandidateId && (!phoneVal || !emailVal)){ showToast('יש למלא טלפון ואימייל'); return; }
@@ -1201,6 +1250,7 @@
       scope: document.getElementById('candScope').value,
       salary: document.getElementById('candSalary').value,
       availability: document.getElementById('candAvailability').value,
+      fields: [field1Val, field2Val].filter(Boolean),
       has_video: hasVideo,
       video_url: videoUrl,
       has_resume: hasResume,
@@ -1305,6 +1355,9 @@
     document.getElementById('candScope').value = c.scope || '';
     document.getElementById('candSalary').value = c.salary || '';
     document.getElementById('candAvailability').value = c.availability || '';
+    const cf = Array.isArray(c.fields) ? c.fields : [];
+    document.getElementById('candField1').value = cf[0] || '';
+    document.getElementById('candField2').value = cf[1] || '';
     document.getElementById('candPhone').value = '';
     document.getElementById('candEmail').value = '';
     refreshStatusBox();
@@ -1316,15 +1369,18 @@
   /* ---------- Candidate: Filter Jobs & Apply ---------- */
   const filterJobTitleEl = document.getElementById('filterJobTitle');
   const filterJobLocationEl = document.getElementById('filterJobLocation');
+  const filterJobFieldEl = document.getElementById('filterJobField');
   const clearJobFiltersBtn = document.getElementById('clearJobFiltersBtn');
 
   if(filterJobTitleEl) filterJobTitleEl.addEventListener('input', renderCandidateJobs);
   if(filterJobLocationEl) filterJobLocationEl.addEventListener('input', renderCandidateJobs);
+  if(filterJobFieldEl) filterJobFieldEl.addEventListener('change', renderCandidateJobs);
 
   if(clearJobFiltersBtn){
     clearJobFiltersBtn.addEventListener('click', function(){
       filterJobTitleEl.value = '';
       filterJobLocationEl.value = '';
+      filterJobFieldEl.value = '';
       renderCandidateJobs();
     });
   }
@@ -1333,8 +1389,9 @@
     const el = document.getElementById('candidateJobsList');
     const titleQuery = (filterJobTitleEl ? filterJobTitleEl.value : '').trim().toLowerCase();
     const locationQuery = (filterJobLocationEl ? filterJobLocationEl.value : '').trim().toLowerCase();
+    const fieldQuery = filterJobFieldEl ? filterJobFieldEl.value : '';
 
-    if(titleQuery || locationQuery){
+    if(titleQuery || locationQuery || fieldQuery){
       clearJobFiltersBtn.classList.remove('hidden');
     }else{
       clearJobFiltersBtn.classList.add('hidden');
@@ -1348,12 +1405,14 @@
       const matchLocation = !locationQuery ||
         (job.location || '').toLowerCase().indexOf(locationQuery) !== -1;
 
-      return matchTitle && matchLocation;
+      const matchField = !fieldQuery || job.field === fieldQuery;
+
+      return matchTitle && matchLocation && matchField;
     });
 
     if(filteredJobs.length === 0){
-      if(titleQuery || locationQuery){
-        el.innerHTML = '<div class="empty-state"><span class="emoji">🔍</span>לא נמצאו משרות התואמות את החיפוש. נסו לשנות את שם המשרה או אזור העבודה.</div>';
+      if(titleQuery || locationQuery || fieldQuery){
+        el.innerHTML = '<div class="empty-state"><span class="emoji">🔍</span>לא נמצאו משרות התואמות את החיפוש. נסו לשנות את שם המשרה, אזור העבודה או התחום.</div>';
       }else{
         el.innerHTML = '<div class="empty-state"><span class="emoji">💼</span>עדיין אין משרות פתוחות במערכת.</div>';
       }
@@ -1361,6 +1420,8 @@
     }
 
     el.innerHTML = '<div class="cards-grid">' + filteredJobs.map(function(job){
+      const meCand = currentCandidateId ? candidates.find(function(x){ return x.id === currentCandidateId; }) : null;
+      const matchesMyFields = !!(meCand && job.field && Array.isArray(meCand.fields) && meCand.fields.indexOf(job.field) !== -1);
       const alreadyApplied = currentCandidateId && applications.some(function(a){
         return a.job_id === job.id && a.candidate_id === currentCandidateId;
       });
@@ -1375,6 +1436,8 @@
         '<div class="meta-row">' +
           (job.location ? '<span class="meta-chip">📍 ' + escapeHtml(job.location) + '</span>' : '') +
           '<span class="meta-chip">⏱ ' + escapeHtml(job.scope) + '</span>' +
+          (job.field ? '<span class="meta-chip">🏷️ ' + escapeHtml(job.field) + '</span>' : '') +
+          (matchesMyFields ? '<span class="badge applied">⭐ מתאים לתחום שלך</span>' : '') +
         '</div>' +
         '<div class="card-actions">' +
           (alreadyApplied
@@ -1421,6 +1484,13 @@
 
   document.getElementById('closeMatchBtn').addEventListener('click', function(){
     document.getElementById('matchOverlay').classList.add('hidden');
+  });
+
+  /* Populate occupation-field dropdowns */
+  [['jobField','בחרו תחום'],['candField1','בחרו תחום ראשי'],['candField2','תחום נוסף (לא חובה)'],
+   ['filterJobField','כל התחומים'],['candidateFieldFilter','כל התחומים']].forEach(function(pair){
+    const el = document.getElementById(pair[0]);
+    if(el) el.innerHTML = fieldOptionsHtml(pair[1]);
   });
 
   /* Initial setup */
