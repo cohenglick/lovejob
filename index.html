@@ -23,13 +23,7 @@
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
-  body{
-    font-family:'Rubik', sans-serif;
-    background:var(--blush);
-    color:var(--ink);
-    line-height:1.6;
-    min-height:100vh;
-  }
+  body{font-family:'Rubik', sans-serif; background:var(--blush); color:var(--ink); line-height:1.6; min-height:100vh;}
   h1,h2,h3,.display{font-family:'Suez One', serif; font-weight:400;}
   button{font-family:inherit; cursor:pointer; border:none;}
   input, textarea, select{font-family:inherit;}
@@ -39,96 +33,54 @@
   .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
 
   /* ===== App header ===== */
-  .app-header{
-    background:var(--white);
-    border-bottom:1px solid var(--line);
-    position:sticky; top:0; z-index:40;
-  }
-  .app-header .wrap{
-    display:flex; align-items:center; justify-content:space-between;
-    padding-top:16px; padding-bottom:16px;
-  }
+  .app-header{background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40;}
+  .app-header .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:16px; padding-bottom:16px;}
   .app-logo{display:flex; align-items:center; gap:10px; font-family:'Suez One',serif; font-size:22px; color:var(--fig);}
   .app-logo .heart{color:var(--bloom); font-size:22px;}
-  .role-pill{
-    display:inline-flex; align-items:center; gap:8px;
-    background:var(--blush); border:1px solid var(--blush-2);
-    padding:7px 16px; border-radius:999px; font-size:13.5px; font-weight:600; color:var(--fig);
-  }
-  .switch-role{
-    background:transparent; color:var(--text-soft); font-size:13.5px; font-weight:500;
-    text-decoration:underline; padding:6px 4px;
-  }
+  .role-pill{display:inline-flex; align-items:center; gap:8px; background:var(--blush); border:1px solid var(--blush-2); padding:7px 16px; border-radius:999px; font-size:13.5px; font-weight:600; color:var(--fig);}
+  .switch-role{background:transparent; color:var(--text-soft); font-size:13.5px; font-weight:500; text-decoration:underline; padding:6px 4px;}
   .switch-role:hover{color:var(--bloom-dark);}
 
   /* ===== Landing ===== */
   .landing{
-    min-height:100vh;
-    display:flex; align-items:center; justify-content:center;
-    position:relative; overflow:hidden;
-    padding:60px 24px;
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden; padding:60px 24px;
     background:
       radial-gradient(600px 500px at 12% 8%, rgba(255,93,115,0.16), transparent 60%),
       radial-gradient(560px 480px at 90% 90%, rgba(92,42,77,0.14), transparent 60%),
       var(--blush);
   }
   .landing-inner{max-width:760px; text-align:center; position:relative; z-index:2;}
-  .landing-logo{
-    font-family:'Suez One',serif; font-size:38px; color:var(--fig); margin-bottom:10px;
-    display:flex; align-items:center; justify-content:center; gap:10px;
-  }
+  .landing-logo{font-family:'Suez One',serif; font-size:38px; color:var(--fig); margin-bottom:10px; display:flex; align-items:center; justify-content:center; gap:10px;}
   .landing-logo .heart{color:var(--bloom);}
-  .landing h1{
-    font-size:44px; line-height:1.28; color:var(--ink); margin:18px 0 14px;
-  }
+  .landing h1{font-size:44px; line-height:1.28; color:var(--ink); margin:18px 0 14px;}
   .landing h1 em{font-style:normal; color:var(--bloom-dark);}
   .landing p.lead{font-size:17px; color:var(--text-soft); max-width:480px; margin:0 auto 40px;}
 
-  .match-stage{
-    position:relative; width:280px; height:200px; margin:0 auto 44px;
-  }
+  .match-stage{position:relative; width:280px; height:200px; margin:0 auto 44px;}
   .stage-card{
     position:absolute; top:0; width:200px; height:200px; border-radius:22px;
     box-shadow:0 18px 40px rgba(36,18,32,0.16);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:8px; padding:18px;
-    font-weight:600; font-size:14px; text-align:center;
+    gap:8px; padding:18px; font-weight:600; font-size:14px; text-align:center;
   }
-  .stage-card.job{
-    right:0; background:linear-gradient(150deg, var(--fig) 0%, #401f37 100%); color:var(--blush);
-    transform:rotate(-9deg);
-  }
-  .stage-card.candidate{
-    left:0; background:var(--white); border:1px solid var(--blush-2); color:var(--fig);
-    transform:rotate(9deg);
-  }
+  .stage-card.job{right:0; background:linear-gradient(150deg, var(--fig) 0%, #401f37 100%); color:var(--blush); transform:rotate(-9deg);}
+  .stage-card.candidate{left:0; background:var(--white); border:1px solid var(--blush-2); color:var(--fig); transform:rotate(9deg);}
   .stage-card .icon{font-size:30px;}
   .match-heart{
     position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    width:56px; height:56px; border-radius:50%;
-    background:var(--bloom); color:var(--white);
+    width:56px; height:56px; border-radius:50%; background:var(--bloom); color:var(--white);
     display:flex; align-items:center; justify-content:center; font-size:26px;
-    box-shadow:0 10px 24px rgba(255,93,115,0.45);
-    z-index:3;
+    box-shadow:0 10px 24px rgba(255,93,115,0.45); z-index:3;
   }
 
-  .role-choice{
-    display:flex; gap:18px; justify-content:center; flex-wrap:wrap;
-  }
-  .role-card{
-    width:270px; background:var(--white); border:1px solid var(--blush-2);
-    border-radius:20px; padding:30px 24px; text-align:center;
-    transition:transform .2s ease, box-shadow .2s ease;
-  }
+  .role-choice{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+  .role-card{width:270px; background:var(--white); border:1px solid var(--blush-2); border-radius:20px; padding:30px 24px; text-align:center; transition:transform .2s ease, box-shadow .2s ease;}
   .role-card:hover{transform:translateY(-6px); box-shadow:0 20px 36px rgba(36,18,32,0.14);}
   .role-card .emoji{font-size:34px; margin-bottom:12px; display:block;}
   .role-card h3{font-size:19px; color:var(--ink); margin-bottom:8px;}
   .role-card p{font-size:13.5px; color:var(--text-soft); margin-bottom:20px;}
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    font-weight:700; font-size:14.5px; padding:13px 24px; border-radius:12px;
-    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
-  }
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:700; font-size:14.5px; padding:13px 24px; border-radius:12px; transition:transform .15s ease, box-shadow .15s ease, background .15s ease;}
   .btn:hover{transform:translateY(-2px);}
   .btn-bloom{background:var(--bloom); color:var(--white);}
   .btn-bloom:hover{background:var(--bloom-dark); box-shadow:0 10px 22px rgba(255,93,115,0.35);}
@@ -143,33 +95,17 @@
   /* ===== Main views ===== */
   .view{padding:40px 0 80px;}
   .view-head{margin-bottom:32px;}
-  .view-head .eyebrow{
-    color:var(--bloom-dark); font-weight:700; font-size:12.5px; letter-spacing:1.2px; text-transform:uppercase;
-    display:block; margin-bottom:8px;
-  }
+  .view-head .eyebrow{color:var(--bloom-dark); font-weight:700; font-size:12.5px; letter-spacing:1.2px; text-transform:uppercase; display:block; margin-bottom:8px;}
   .view-head h2{font-size:28px; color:var(--ink);}
   .view-head p{color:var(--text-soft); margin-top:8px; font-size:15px;}
 
-  .panel{
-    background:var(--white); border:1px solid var(--line); border-radius:18px;
-    padding:28px; margin-bottom:32px;
-  }
+  .panel{background:var(--white); border:1px solid var(--line); border-radius:18px; padding:28px; margin-bottom:32px;}
   .panel h3{font-size:18px; color:var(--ink); margin-bottom:18px;}
 
-  .filter-panel{
-    background:var(--white); border:1.5px solid var(--blush-2); border-radius:18px;
-    padding:22px; margin-bottom:28px; box-shadow:0 8px 24px rgba(36,18,32,0.04);
-  }
-  .filter-header{
-    display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;
-  }
-  .filter-title{
-    font-size:16px; font-weight:700; color:var(--fig); display:flex; align-items:center; gap:8px;
-  }
-  .clear-filters-btn{
-    font-size:12.5px; color:var(--bloom-dark); font-weight:600; background:var(--blush);
-    padding:6px 12px; border-radius:8px; transition:all .2s ease;
-  }
+  .filter-panel{background:var(--white); border:1.5px solid var(--blush-2); border-radius:18px; padding:22px; margin-bottom:28px; box-shadow:0 8px 24px rgba(36,18,32,0.04);}
+  .filter-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;}
+  .filter-title{font-size:16px; font-weight:700; color:var(--fig); display:flex; align-items:center; gap:8px;}
+  .clear-filters-btn{font-size:12.5px; color:var(--bloom-dark); font-weight:600; background:var(--blush); padding:6px 12px; border-radius:8px; transition:all .2s ease;}
   .clear-filters-btn:hover{background:var(--blush-2);}
 
   .field-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
@@ -177,62 +113,34 @@
   .field.full{grid-column:1 / -1;}
   .field label{display:block; font-size:13px; font-weight:600; color:var(--fig); margin-bottom:6px;}
   .field .hint{font-size:11.5px; color:var(--text-soft); font-weight:400; margin-right:6px;}
-  .field input, .field textarea, .field select{
-    width:100%; padding:12px 14px; border-radius:10px; font-size:14.5px;
-    border:1.5px solid var(--line); background:var(--blush); color:var(--ink);
-    transition:border-color .2s, background .2s;
-  }
-  .field input:focus, .field textarea:focus, .field select:focus{
-    border-color:var(--bloom); outline:none; background:var(--white);
-  }
+  .field input, .field textarea, .field select{width:100%; padding:12px 14px; border-radius:10px; font-size:14.5px; border:1.5px solid var(--line); background:var(--blush); color:var(--ink); transition:border-color .2s, background .2s;}
+  .field input:focus, .field textarea:focus, .field select:focus{border-color:var(--bloom); outline:none; background:var(--white);}
   .field textarea{resize:vertical; min-height:90px;}
 
   /* ===== Cards ===== */
   .cards-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
-  .card{
-    background:var(--white); border:1px solid var(--line); border-radius:16px;
-    padding:22px; position:relative; transition:box-shadow .2s ease;
-  }
+  .card{background:var(--white); border:1px solid var(--line); border-radius:16px; padding:22px; position:relative; transition:box-shadow .2s ease;}
   .card:hover{box-shadow:0 14px 30px rgba(36,18,32,0.08);}
   .card .top-row{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;}
   .card h4{font-size:17px; color:var(--ink);}
-  .badge{
-    display:inline-flex; align-items:center; font-size:11.5px; font-weight:700;
-    padding:5px 11px; border-radius:999px; white-space:nowrap;
-  }
+  .badge{display:inline-flex; align-items:center; font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:999px; white-space:nowrap;}
   .badge.scope{background:var(--blush-2); color:var(--fig);}
   .badge.applied{background:rgba(63,166,107,0.14); color:var(--success);}
   .badge.inactive{background:rgba(107,85,102,0.14); color:var(--text-soft);}
   .card p.desc{font-size:13.5px; color:var(--text-soft); margin-bottom:6px;}
   .card .meta-row{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0;}
-  .meta-chip{
-    font-size:12px; color:var(--fig); background:var(--blush); padding:5px 10px; border-radius:8px; font-weight:500;
-  }
+  .meta-chip{font-size:12px; color:var(--fig); background:var(--blush); padding:5px 10px; border-radius:8px; font-weight:500; text-decoration:none;}
   .card .card-actions{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
-  .icon-btn{
-    background:transparent; color:var(--text-soft); font-size:12.5px; text-decoration:underline;
-  }
+  .icon-btn{background:transparent; color:var(--text-soft); font-size:12.5px; text-decoration:underline;}
   .icon-btn:hover{color:var(--bloom-dark);}
-  .empty-state{
-    text-align:center; padding:50px 20px; color:var(--text-soft);
-    background:var(--white); border:1.5px dashed var(--blush-2); border-radius:16px;
-  }
+  .empty-state{text-align:center; padding:50px 20px; color:var(--text-soft); background:var(--white); border:1.5px dashed var(--blush-2); border-radius:16px;}
   .empty-state .emoji{font-size:32px; display:block; margin-bottom:10px;}
 
   /* ===== Video recorder ===== */
-  .video-box{
-    display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start;
-  }
-  .video-frame{
-    width:260px; height:200px; border-radius:16px; overflow:hidden; background:var(--ink);
-    position:relative; flex:none;
-  }
+  .video-box{display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start;}
+  .video-frame{width:260px; height:200px; border-radius:16px; overflow:hidden; background:var(--ink); position:relative; flex:none;}
   .video-frame video{width:100%; height:100%; object-fit:cover;}
-  .video-frame .rec-badge{
-    position:absolute; top:10px; left:10px; background:rgba(232,67,91,0.9); color:var(--white);
-    font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px;
-    display:flex; align-items:center; gap:6px;
-  }
+  .video-frame .rec-badge{position:absolute; top:10px; left:10px; background:rgba(232,67,91,0.9); color:var(--white); font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; display:flex; align-items:center; gap:6px;}
   .rec-dot{width:8px; height:8px; border-radius:50%; background:var(--white); animation:pulse 1s infinite;}
   @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
   .video-controls{flex:1; min-width:220px;}
@@ -241,64 +149,33 @@
   .video-btn-row{display:flex; gap:10px; flex-wrap:wrap;}
 
   /* ===== Match overlay ===== */
-  .match-overlay{
-    position:fixed; inset:0; z-index:100;
-    background:linear-gradient(160deg, rgba(92,42,77,0.97) 0%, rgba(36,18,32,0.97) 100%);
-    display:flex; align-items:center; justify-content:center; flex-direction:column;
-    color:var(--white); text-align:center; padding:24px;
-  }
+  .match-overlay{position:fixed; inset:0; z-index:100; background:linear-gradient(160deg, rgba(92,42,77,0.97) 0%, rgba(36,18,32,0.97) 100%); display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--white); text-align:center; padding:24px;}
   .match-overlay .big-heart{font-size:64px; margin-bottom:18px; animation:pop .5s ease;}
   @keyframes pop{0%{transform:scale(0);} 60%{transform:scale(1.2);} 100%{transform:scale(1);}}
   .match-overlay h2{font-size:32px; color:var(--white); margin-bottom:10px;}
   .match-overlay p{color:rgba(255,255,255,0.8); max-width:380px; margin-bottom:30px;}
 
   /* ===== Modal & Toast UI ===== */
-  .modal-backdrop{
-    position:fixed; inset:0; background:rgba(36,18,32,0.55); z-index:90;
-    display:flex; align-items:center; justify-content:center; padding:20px;
-    backdrop-filter:blur(3px);
-  }
-  .modal{
-    background:var(--white); border-radius:18px; max-width:520px; width:100%;
-    max-height:86vh; overflow-y:auto; padding:28px;
-  }
-  .modal .modal-close{
-    float:left; background:var(--blush); color:var(--fig); width:32px; height:32px; border-radius:50%;
-    font-size:16px; font-weight:700; border:none; cursor:pointer;
-  }
+  .modal-backdrop{position:fixed; inset:0; background:rgba(36,18,32,0.55); z-index:90; display:flex; align-items:center; justify-content:center; padding:20px; backdrop-filter:blur(3px);}
+  .modal{background:var(--white); border-radius:18px; max-width:520px; width:100%; max-height:86vh; overflow-y:auto; padding:28px;}
+  .modal .modal-close{float:left; background:var(--blush); color:var(--fig); width:32px; height:32px; border-radius:50%; font-size:16px; font-weight:700; border:none; cursor:pointer;}
   .modal h3{font-size:20px; margin-bottom:16px;}
   .modal .detail-row{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px;}
   .modal .detail-row span:first-child{color:var(--text-soft);}
   .modal .detail-row span:last-child{font-weight:600; color:var(--ink);}
   .modal video{width:100%; border-radius:12px; margin-top:16px; background:var(--ink);}
 
-  .toast{
-    position:fixed; bottom:28px; left:50%; transform:translateX(-50%); z-index:200;
-    background:var(--ink); color:var(--white); padding:12px 24px; border-radius:12px;
-    font-size:14px; font-weight:500; box-shadow:0 12px 30px rgba(0,0,0,0.25);
-    display:flex; align-items:center; gap:8px; transition:opacity .3s ease;
-  }
+  .toast{position:fixed; bottom:28px; left:50%; transform:translateX(-50%); z-index:200; background:var(--ink); color:var(--white); padding:12px 24px; border-radius:12px; font-size:14px; font-weight:500; box-shadow:0 12px 30px rgba(0,0,0,0.25); display:flex; align-items:center; gap:8px; transition:opacity .3s ease;}
 
   .auth-msg{font-size:13px; margin-bottom:12px; padding:10px 12px; border-radius:99px;}
   .auth-msg.error{background:rgba(232,67,91,0.1); color:var(--bloom-dark);}
   .auth-msg.info{background:rgba(63,166,107,0.12); color:var(--success);}
-  .status-box{
-    margin-top:16px; padding:14px 16px; background:var(--blush); border-radius:12px;
-    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
-  }
+  .status-box{margin-top:16px; padding:14px 16px; background:var(--blush); border-radius:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;}
   .status-box span{font-size:13.5px; font-weight:600; color:var(--fig);}
-  .find-profile-item{
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    padding:10px 12px; background:var(--blush); border-radius:10px; margin-bottom:8px; font-size:13.5px;
-  }
-  .app-status-block{
-    background:var(--blush); border-radius:12px; padding:14px; margin-top:10px;
-  }
+  .find-profile-item{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:var(--blush); border-radius:10px; margin-bottom:8px; font-size:13.5px;}
+  .app-status-block{background:var(--blush); border-radius:12px; padding:14px; margin-top:10px;}
   .app-status-block .field{margin-bottom:10px;}
-  .app-status-block select, .app-status-block textarea{
-    width:100%; padding:9px 12px; border-radius:8px; font-size:13.5px;
-    border:1.5px solid var(--line); background:var(--white); color:var(--ink);
-  }
+  .app-status-block select, .app-status-block textarea{width:100%; padding:9px 12px; border-radius:8px; font-size:13.5px; border:1.5px solid var(--line); background:var(--white); color:var(--ink);}
   .app-status-block textarea{min-height:60px; resize:vertical;}
   .save-status-note{font-size:12px; color:var(--success); margin-top:6px; display:none;}
 
@@ -521,6 +398,17 @@
                 <option value="גמיש">גמיש</option>
               </select>
             </div>
+            <div class="field">
+              <label for="candPhone">טלפון *</label>
+              <input id="candPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000">
+            </div>
+            <div class="field">
+              <label for="candEmail">אימייל *</label>
+              <input id="candEmail" type="email" autocomplete="email" placeholder="you@email.com">
+            </div>
+            <div class="field full">
+              <p style="font-size:12px; color:var(--text-soft);">פרטי הקשר יוצגו רק למעסיקים שאליהם תגישו מועמדות. מי שכבר יצר פרופיל יכול להשאיר ריק כדי לשמור את הפרטים הקיימים.</p>
+            </div>
           </div>
 
           <div class="field full">
@@ -564,7 +452,6 @@
         <p style="margin-top:4px;">סננו את המשרות לפי שם המשרה או אזור העבודה כדי למצוא את ההתאמה המדויקת</p>
       </div>
 
-      <!-- NEW: Job Filters Bar -->
       <div class="filter-panel">
         <div class="filter-header">
           <div class="filter-title">
@@ -749,6 +636,7 @@
   let employerApplications = [];
   let currentCandidateId = null;
   let currentEmployer = null;
+  let contactsMap = {};
 
   function uid(){
     return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
@@ -760,6 +648,15 @@
     return (str || '').replace(/[&<>"']/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
+  }
+
+  function contactLineHtml(candidateId){
+    const ct = contactsMap[candidateId];
+    if(!ct) return '';
+    return '<div class="meta-row">' +
+      (ct.phone ? '<a class="meta-chip" href="tel:' + escapeHtml(ct.phone) + '">📞 ' + escapeHtml(ct.phone) + '</a>' : '') +
+      (ct.email ? '<a class="meta-chip" href="mailto:' + escapeHtml(ct.email) + '">✉️ ' + escapeHtml(ct.email) + '</a>' : '') +
+    '</div>';
   }
 
   /* ---------- Role switching ---------- */
@@ -790,6 +687,9 @@
         rolePill.textContent = '💼 ' + currentEmployer.email;
         logoutBtn.classList.remove('hidden');
         employerApplications = await fetchApplications();
+        const { data: ctData } = await sb.from('candidate_contacts').select('*');
+        contactsMap = {};
+        (ctData || []).forEach(function(r){ contactsMap[r.candidate_id] = r; });
         renderEmployerJobs();
         renderEmployerCandidates();
       }else{
@@ -1000,6 +900,7 @@
             '</span>' +
           '</div>' +
           '<p class="desc">מחפש/ת: ' + escapeHtml(c.job_type) + ' · ₪' + escapeHtml(String(c.salary)) + '</p>' +
+          contactLineHtml(c.id) +
           '<button class="btn btn-outline btn-sm" data-view-candidate-inline="' + c.id + '" style="margin-top:4px;">צפייה בפרופיל המלא</button>' +
           '<div class="app-status-block">' +
             '<div class="field"><label>סטטוס מועמדות</label><select data-status-select="' + app.id + '">' + optionsHtml + '</select></div>' +
@@ -1123,6 +1024,10 @@
       '<div class="detail-row"><span>היקף משרה</span><span>' + escapeHtml(c.scope) + '</span></div>' +
       '<div class="detail-row"><span>ציפיות שכר</span><span>₪' + escapeHtml(String(c.salary)) + '</span></div>' +
       '<div class="detail-row"><span>זמינות</span><span>' + escapeHtml(c.availability) + '</span></div>' +
+      (contactsMap[c.id]
+        ? '<div class="detail-row"><span>טלפון</span><span><a href="tel:' + escapeHtml(contactsMap[c.id].phone || '') + '">' + escapeHtml(contactsMap[c.id].phone || '—') + '</a></span></div>' +
+          '<div class="detail-row"><span>אימייל</span><span><a href="mailto:' + escapeHtml(contactsMap[c.id].email || '') + '">' + escapeHtml(contactsMap[c.id].email || '—') + '</a></span></div>'
+        : '<p style="font-size:12.5px; color:var(--text-soft); margin-top:12px;">פרטי הקשר מוצגים רק למועמדים שהגישו מועמדות למשרה שלכם.</p>') +
       (c.has_resume ? '<div style="margin-top:16px;"><a class="btn btn-outline btn-sm" href="' + escapeHtml(c.resume_url) + '" target="_blank" rel="noopener" download="' + escapeHtml(c.resume_file_name || 'resume') + '">📄 הורדת קורות חיים</a></div>' : '') +
       (c.has_video ? '<video controls src="' + escapeHtml(c.video_url) + '"></video>' : '') +
       '<div style="margin-top:18px; border-top:1px solid var(--line); padding-top:16px;">' +
@@ -1245,6 +1150,12 @@
   /* ---------- Candidate: Save profile ---------- */
   document.getElementById('candidateForm').addEventListener('submit', async function(e){
     e.preventDefault();
+
+    const phoneVal = document.getElementById('candPhone').value.trim();
+    const emailVal = document.getElementById('candEmail').value.trim();
+    if(!currentCandidateId && (!phoneVal || !emailVal)){ showToast('יש למלא טלפון ואימייל'); return; }
+    if(phoneVal && !/^[0-9+\-\s()]{7,15}$/.test(phoneVal)){ showToast('מספר הטלפון לא תקין'); return; }
+
     const submitBtn = e.target.querySelector('button[type=submit]');
     submitBtn.disabled = true;
     submitBtn.textContent = 'שומר...';
@@ -1299,6 +1210,13 @@
     };
 
     const ok = await upsertCandidate(candidate);
+
+    let contactOk = true;
+    if(ok && (phoneVal || emailVal)){
+      const { error: cErr } = await sb.rpc('save_candidate_contact', { p_candidate_id: candidateId, p_phone: phoneVal, p_email: emailVal });
+      if(cErr){ console.error('save contact', cErr); contactOk = false; }
+    }
+
     submitBtn.disabled = false;
     submitBtn.textContent = 'שמירת הפרופיל ❤️';
 
@@ -1309,6 +1227,7 @@
       renderCandidateJobs();
       refreshStatusBox();
       showToast('הפרופיל נשמר בהצלחה! אפשר להגיש מועמדות למשרות.');
+      if(!contactOk) showToast('הפרופיל נשמר, אך פרטי הקשר לא נשמרו. נסו שוב.');
     }else{
       showToast('לא הצלחנו לשמור את הפרופיל, נסו שוב.');
     }
@@ -1386,6 +1305,8 @@
     document.getElementById('candScope').value = c.scope || '';
     document.getElementById('candSalary').value = c.salary || '';
     document.getElementById('candAvailability').value = c.availability || '';
+    document.getElementById('candPhone').value = '';
+    document.getElementById('candEmail').value = '';
     refreshStatusBox();
     renderCandidateJobs();
     document.getElementById('findProfileResults').innerHTML = '';
@@ -1413,14 +1334,12 @@
     const titleQuery = (filterJobTitleEl ? filterJobTitleEl.value : '').trim().toLowerCase();
     const locationQuery = (filterJobLocationEl ? filterJobLocationEl.value : '').trim().toLowerCase();
 
-    // Toggle clear button
     if(titleQuery || locationQuery){
       clearJobFiltersBtn.classList.remove('hidden');
     }else{
       clearJobFiltersBtn.classList.add('hidden');
     }
 
-    // Filter logic for jobs
     const filteredJobs = jobs.filter(function(job){
       const matchTitle = !titleQuery ||
         (job.title || '').toLowerCase().indexOf(titleQuery) !== -1 ||
@@ -1491,7 +1410,6 @@
       applications.push({ id: app.id, job_id: app.job_id, candidate_id: app.candidate_id });
       renderCandidateJobs();
 
-      // Show celebration match overlay
       const job = jobs.find(function(j){ return j.id === jobId; });
       const jobTitleStr = job ? job.title : 'המשרה';
       document.getElementById('matchOverlayText').textContent = 'המועמדות שלכם ל"' + jobTitleStr + '" נשלחה בהצלחה למעסיק/ה!';
